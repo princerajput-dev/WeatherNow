@@ -2,9 +2,9 @@ package com.example.weatherflow.data.model
 
 import com.google.gson.annotations.SerializedName
 
-
- // Root data model representing the JSON response from OpenWeatherMap API.
-
+/**
+ * Root data model representing the JSON response from OpenWeatherMap API.
+ */
 data class WeatherResponse(
     @SerializedName("name")
     val cityName: String?,
@@ -19,12 +19,41 @@ data class WeatherResponse(
     val weather: List<WeatherDto>?,
 
     @SerializedName("wind")
-    val wind: WindDto?
-)
+    val wind: WindDto?,
+
+    @SerializedName("dt")
+    val dt: Long? = null ,
+
+    @SerializedName("visibility")
+    val visibility: Int? = null
+
+) {
+    /**
+     * Determines if it is nighttime based on OpenWeatherMap icon code ("01n", "02n", etc.)
+     * or by comparing current timestamp (dt) with sunrise and sunset timestamps.
+     */
+    val isNight: Boolean
+        get() {
+            val currentIcon = weather?.firstOrNull()?.icon
+            if (currentIcon != null && currentIcon.endsWith("n")) {
+                return true
+            }
+            if (dt != null && sys?.sunrise != null && sys?.sunset != null) {
+                return dt < sys.sunrise || dt >= sys.sunset
+            }
+            return false
+        }
+}
 
 data class SysDto(
     @SerializedName("country")
-    val country: String?
+    val country: String?,
+
+    @SerializedName("sunrise")
+    val sunrise: Long? = null,
+
+    @SerializedName("sunset")
+    val sunset: Long? = null
 )
 
 data class MainDto(

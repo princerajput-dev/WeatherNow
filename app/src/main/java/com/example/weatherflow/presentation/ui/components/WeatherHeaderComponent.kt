@@ -17,8 +17,6 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun WeatherHeaderComponent(
-    cityName: String,
-    country: String,
     temperature: String,
     condition: String,
     modifier: Modifier = Modifier
@@ -29,15 +27,6 @@ fun WeatherHeaderComponent(
             .padding(vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = if (country.isNotBlank()) "$cityName, $country" else cityName,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = Color.White
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
         Text(
             text = temperature,
             fontSize = 84.sp,

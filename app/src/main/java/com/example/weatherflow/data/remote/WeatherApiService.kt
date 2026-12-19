@@ -1,5 +1,6 @@
 package com.example.weatherflow.data.remote
 
+import com.example.weatherflow.data.model.ForecastResponse
 import com.example.weatherflow.data.model.WeatherResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
@@ -12,4 +13,10 @@ interface WeatherApiService
         @Query("appid")  apiKey : String ,
         @Query("units") units : String ="metric"
     ) : WeatherResponse
+    @GET("data/2.5/forecast")
+    suspend fun getForecast(
+        @Query("q") cityName: String,
+        @Query("appid") apiKey: String,
+        @Query("units") units: String = "metric"
+    ): ForecastResponse
 }
