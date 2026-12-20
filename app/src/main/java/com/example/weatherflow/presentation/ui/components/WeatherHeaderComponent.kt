@@ -30,7 +30,7 @@ fun WeatherHeaderComponent(
         Text(
             text = temperature,
             fontSize = 84.sp,
-            fontWeight = FontWeight.Light,
+            fontWeight = FontWeight.Bold,
             style = MaterialTheme.typography.displayLarge,
             color = Color.White
         )

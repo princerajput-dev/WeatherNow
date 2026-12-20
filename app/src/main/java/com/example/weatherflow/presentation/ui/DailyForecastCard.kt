@@ -41,7 +41,7 @@ fun DailyForecastCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color.White.copy(alpha = 0.2f)
+            containerColor = Color.Black.copy(alpha = 0.2f)
         )
     ) {
         Column(

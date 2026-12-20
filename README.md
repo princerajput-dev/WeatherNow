@@ -7,7 +7,10 @@ A clean, modern single-screen Android Weather application built with **Jetpack C
 ## 📱 Screenshots & Preview
 
 <p align="center">
-  <img src="https://via.placeholder.com/300x600.png?text=WeatherNow+Preview" width="300" alt="WeatherNow Screen Preview" />
+  <img src="app/src/main/res/drawable/preview1.png" width="220" alt="Weather Preview 1" />
+  <img src="app/src/main/res/drawable/preview2.png" width="220" alt="Weather Preview 2" />
+  <img src="app/src/main/res/drawable/preview3.png" width="220" alt="Weather Preview 3" />
+  <img src="app/src/main/res/drawable/managecity_preview.png" width="220" alt="Manage City Preview" />
 </p>
 
 ---
