@@ -10,7 +10,7 @@ A clean, modern single-screen Android Weather application built with **Jetpack C
   <img src="app/src/main/res/drawable/preview1.png" width="220" alt="Weather Preview 1" />
   <img src="app/src/main/res/drawable/preview2.png" width="220" alt="Weather Preview 2" />
   <img src="app/src/main/res/drawable/preview3.png" width="220" alt="Weather Preview 3" />
-  <img src="app/src/main/res/drawable/managecity_preview.png" width="220" alt="Manage City Preview" />
+  <img src="app/src/main/res/drawable/manage_city.png" width="220" alt="Manage City Preview" />
 </p>
 
 ---
