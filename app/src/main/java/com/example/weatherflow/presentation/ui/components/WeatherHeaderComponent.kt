@@ -1,6 +1,8 @@
 package com.example.weatherflow.presentation.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,12 +21,14 @@ import androidx.compose.ui.unit.sp
 fun WeatherHeaderComponent(
     temperature: String,
     condition: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    maxTemp: String? = null,
+    minTemp: String? = null
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 24.dp),
+            .padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -35,12 +39,38 @@ fun WeatherHeaderComponent(
             color = Color.White
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = condition,
             style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Medium,
             color = Color.White.copy(alpha = 0.9f)
         )
+
+        if (maxTemp != null || minTemp != null) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (maxTemp != null) {
+                    Text(
+                        text = "H: $maxTemp",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.85f)
+                    )
+                }
+                if (minTemp != null) {
+                    Text(
+                        text = "L: $minTemp",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.7f)
+                    )
+                }
+            }
+        }
     }
 }

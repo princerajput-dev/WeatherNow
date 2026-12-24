@@ -4,8 +4,10 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.weatherflow.data.local.WeatherPreferences
+import com.example.weatherflow.data.model.toAirQualityInfo
 import com.example.weatherflow.data.repository.WeatherRepository
 import com.example.weatherflow.presentation.state.WeatherUiState
+import com.example.weatherflow.presentation.ui.components.AirQualityInfo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -81,7 +83,23 @@ class WeatherViewModel(application: Application) : AndroidViewModel(application)
 
             weatherResult.onSuccess { weatherResponse ->
                 val forecastItems = forecastResult.getOrNull()?.list ?: emptyList()
-                _uiState.value = WeatherUiState.Success(weatherResponse, forecastItems)
+
+                // Fetch live Air Pollution data via OpenWeatherMap using city coordinates
+                var airQualityInfo = AirQualityInfo()
+                val lat = weatherResponse.coord?.lat
+                val lon = weatherResponse.coord?.lon
+                if (lat != null && lon != null) {
+                    val airPollutionResult = repository.getAirPollution(lat, lon)
+                    airPollutionResult.onSuccess { airPollutionResponse ->
+                        airQualityInfo = airPollutionResponse.toAirQualityInfo()
+                    }
+                }
+
+                _uiState.value = WeatherUiState.Success(
+                    weather = weatherResponse,
+                    forecastResponse = forecastItems,
+                    airQualityInfo = airQualityInfo
+                )
 
                 // Store in citiesWeatherMap for Manage Cities screen
                 val updatedMap = _citiesWeatherMap.value.toMutableMap()

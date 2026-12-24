@@ -40,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import com.example.weatherflow.data.model.ForecastItemDto
 import com.example.weatherflow.presentation.state.WeatherUiState
 import com.example.weatherflow.presentation.ui.background.DynamicWeatherBackground
+import com.example.weatherflow.presentation.ui.components.AirQualityCard
+import com.example.weatherflow.presentation.ui.components.MoonDetailsCard
+import com.example.weatherflow.presentation.ui.components.SunDetailsCard
 import com.example.weatherflow.presentation.ui.components.WeatherDetailCard
 import com.example.weatherflow.presentation.ui.components.WeatherHeaderComponent
 import com.example.weatherflow.presentation.viewmodel.WeatherViewModel
@@ -86,11 +89,12 @@ fun WeatherScreen(
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(16.dp)
         ) {
             // ── Top Bar: City Name + Pagination Dots + Menu Icon (≡+) ──
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -125,7 +129,7 @@ fun WeatherScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             // ── Horizontal Pager (Swipe between cities) ──
             HorizontalPager(
@@ -183,13 +187,25 @@ fun WeatherScreen(
                                 ) || condition.contains("Clear", ignoreCase = true)
                             ) "5 Moderate" else "2 Low"
 
+                            val maxTemp = weather.main?.tempMax?.let { "${it.toInt()}°" }
+                                ?: state.forecastResponse.firstOrNull()?.main?.tempMax?.let { "${it.toInt()}°" }
+                            val minTemp = weather.main?.tempMin?.let { "${it.toInt()}°" }
+                                ?: state.forecastResponse.firstOrNull()?.main?.tempMin?.let { "${it.toInt()}°" }
+
                             // Header Display
                             WeatherHeaderComponent(
                                 temperature = temp,
-                                condition = condition
+                                condition = condition,
+                                maxTemp = maxTemp,
+                                minTemp = minTemp
                             )
 
-                            Spacer(modifier = Modifier.height(24.dp))
+                            Spacer(modifier = Modifier.height(20.dp))
+
+                            // ── Air Quality Card (Top Card) ──
+                            AirQualityCard(airQualityInfo = state.airQualityInfo)
+
+                            Spacer(modifier = Modifier.height(16.dp))
 
                             // Detail Cards Grid (6 Cards)
                             Row(
@@ -275,6 +291,25 @@ fun WeatherScreen(
                             if (dynamicDailyList.isNotEmpty()) {
                                 DailyForecastCard(dailyList = dynamicDailyList)
                             }
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            // ── Sunrise & Sunset Card ──
+                            val sunriseFormatted = formatSunTime(weather.sys?.sunrise)
+                            val sunsetFormatted = formatSunTime(weather.sys?.sunset)
+
+                            SunDetailsCard(
+                                sunriseTime = sunriseFormatted,
+                                sunsetTime = sunsetFormatted,
+                                isNight = weather.isNight
+                            )
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            // ── Moon Details Card ──
+                            MoonDetailsCard()
+
+                            Spacer(modifier = Modifier.height(24.dp))
                         }
 
                         is WeatherUiState.Error -> {
@@ -362,6 +397,19 @@ private fun parseDailyForecast(forecastList: List<ForecastItemDto>): List<DailyI
         count++
     }
     return dailyItems
+}
+
+// Helper: Format Unix timestamp (seconds) into "h:mm a"
+private fun formatSunTime(epochSeconds: Long?): String {
+    if (epochSeconds == null || epochSeconds == 0L) return "--"
+    return try {
+        val instant = java.time.Instant.ofEpochSecond(epochSeconds)
+        val formatter = java.time.format.DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
+            .withZone(java.time.ZoneId.systemDefault())
+        formatter.format(instant).lowercase(Locale.ENGLISH)
+    } catch (_: Exception) {
+        "--"
+    }
 }
 
 

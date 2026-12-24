@@ -21,12 +21,14 @@ data class WeatherResponse(
     @SerializedName("wind")
     val wind: WindDto?,
 
+    @SerializedName("coord")
+    val coord: CoordDto? = null,
+
     @SerializedName("dt")
-    val dt: Long? = null ,
+    val dt: Long? = null,
 
     @SerializedName("visibility")
     val visibility: Int? = null
-
 ) {
     /**
      * Determines if it is nighttime based on OpenWeatherMap icon code ("01n", "02n", etc.)
@@ -63,6 +65,12 @@ data class MainDto(
     @SerializedName("feels_like")
     val feelsLike: Double?,
 
+    @SerializedName("temp_min")
+    val tempMin: Double? = null,
+
+    @SerializedName("temp_max")
+    val tempMax: Double? = null,
+
     @SerializedName("humidity")
     val humidity: Int?,
 
@@ -87,4 +95,12 @@ data class WeatherDto(
 data class WindDto(
     @SerializedName("speed")
     val speed: Double?
+)
+
+data class CoordDto(
+    @SerializedName("lat")
+    val lat: Double?,
+
+    @SerializedName("lon")
+    val lon: Double?
 )

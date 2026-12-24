@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Sun Ray Dot 1 (Left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,34a4,4 0 1,1 0,-8a4,4 0 1,1 0,8z" />
+
+    <!-- Sun Ray Dot 2 (Top Left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,20a4,4 0 1,1 0,-8a4,4 0 1,1 0,8z" />
+
+    <!-- Sun Ray Dot 3 (Top) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,13a4,4 0 1,1 0,-8a4,4 0 1,1 0,8z" />
+
+    <!-- Sun Ray Dot 4 (Top Right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,22a4,4 0 1,1 0,-8a4,4 0 1,1 0,8z" />
+
+    <!-- Sun Outline Circle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56,28m-22,0a22,22 0 1,1 44,0a22,22 0 1,1 -44,0"
+        android:strokeWidth="6"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- Cloud Outline Shape -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M76,46c-2.4,0 -4.6,0.8 -6.4,2.1c-3.1,-5.6 -9.2,-9.4 -16.2,-9.4c-8.5,0 -15.7,5.8 -17.6,13.7c-4.9,1.1 -8.5,5.5 -8.5,10.8c0,6.1 4.9,11 11,11h43.5c5.8,0 10.5,-4.7 10.5,-10.5c0,-5.5 -4.2,-10 -9.6,-10.7c-0.6,-3.6 -3.6,-6.5 -7.2,-7z" />
+
+</vector>

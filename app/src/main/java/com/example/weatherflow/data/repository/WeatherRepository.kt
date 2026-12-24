@@ -1,6 +1,7 @@
 package com.example.weatherflow.data.repository
 
 import com.example.weatherflow.BuildConfig
+import com.example.weatherflow.data.model.AirPollutionResponse
 import com.example.weatherflow.data.model.ForecastResponse
 import com.example.weatherflow.data.model.WeatherResponse
 import com.example.weatherflow.data.remote.RetrofitClient
@@ -32,6 +33,22 @@ class WeatherRepository(
                 val apiKey = BuildConfig.WEATHER_API_KEY
                 val response = apiService.getForecast(
                     cityName = cityName,
+                    apiKey = apiKey
+                )
+                Result.success(response)
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+    }
+
+    suspend fun getAirPollution(lat: Double, lon: Double): Result<AirPollutionResponse> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val apiKey = BuildConfig.WEATHER_API_KEY
+                val response = apiService.getAirPollution(
+                    lat = lat,
+                    lon = lon,
                     apiKey = apiKey
                 )
                 Result.success(response)
