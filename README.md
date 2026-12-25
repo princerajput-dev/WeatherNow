@@ -4,17 +4,11 @@ A clean, modern single-screen Android Weather application built with **Jetpack C
 
 ---
 
-## 📱 Screenshots & Preview
+## 📱 App Showcase
 
-| Home Screen (Mist) | Home Screen (Clear) |
-| :---: | :---: |
-| <img src="app/src/main/res/drawable/preview1.png" width="280" alt="Home Screen - Mist" /> | <img src="app/src/main/res/drawable/preview2.png" width="280" alt="Home Screen - Clear" /> |
-
-| Forecast & Details | Manage Cities Screen |
-| :---: | :---: |
-| <img src="app/src/main/res/drawable/preview3.png" width="280" alt="Forecast and Details" /> | <img src="app/src/main/res/drawable/manage_city.png" width="280" alt="Manage Cities" /> |
-
----
+<p align="center">
+  <img src="app/src/main/res/drawable/weather_now.png" width="300" alt="Weather Now Showcase" />
+</p>
 
 ## ✨ Key Features
 
