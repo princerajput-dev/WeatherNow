@@ -5,15 +5,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.weatherflow.presentation.navigation.WeatherNavGraph
-import com.example.weatherflow.presentation.ui.SplashScreen
 import com.example.weatherflow.presentation.viewmodel.WeatherViewModel
 import com.example.weatherflow.ui.theme.WeatherFlowTheme
 
@@ -32,17 +27,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             WeatherFlowTheme {
-                var showSplash by remember { mutableStateOf(true) }
-
-                if (showSplash) {
-                    SplashScreen(onTimeout = { showSplash = false })
-                } else {
-                    val viewModel: WeatherViewModel = viewModel()
-                    WeatherNavGraph(
-                        viewModel = viewModel,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
+                val viewModel: WeatherViewModel = viewModel()
+                WeatherNavGraph(
+                    viewModel = viewModel,
+                    modifier = Modifier.fillMaxSize()
+                )
             }
         }
     }

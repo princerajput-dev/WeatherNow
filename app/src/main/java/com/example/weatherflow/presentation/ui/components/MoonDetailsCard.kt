@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -32,7 +33,7 @@ import com.example.weatherflow.R
  * Moon details card displaying:
  * - Moon phase header (e.g. "Full moon")
  * - Moonset & Moonrise timings with thin horizontal divider
- * - Large prominent moon image asset (moon_image.webp) on the right
+ * - Large, slightly transparent, prominent moon image asset (moon_image.webp) on the right
  */
 @Composable
 fun MoonDetailsCard(
@@ -117,11 +118,11 @@ fun MoonDetailsCard(
                 }
             }
 
-            // Right Graphic: Large prominent circular moon asset image (140.dp)
+            // Right Graphic: Larger (160.dp) and slightly transparent (alpha 0.85f) moon image asset
             Box(
                 modifier = Modifier
                     .padding(start = 12.dp)
-                    .size(140.dp)
+                    .size(160.dp)
                     .clip(CircleShape),
                 contentAlignment = Alignment.Center
             ) {
@@ -129,7 +130,9 @@ fun MoonDetailsCard(
                     painter = painterResource(id = R.drawable.moon_image),
                     contentDescription = "Moon Phase Image",
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(140.dp)
+                    modifier = Modifier
+                        .size(160.dp)
+                        .alpha(0.85f)
                 )
             }
         }
