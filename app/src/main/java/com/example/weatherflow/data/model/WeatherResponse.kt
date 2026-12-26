@@ -27,6 +27,9 @@ data class WeatherResponse(
     @SerializedName("dt")
     val dt: Long? = null,
 
+    @SerializedName("timezone")
+    val timezone: Int? = null,
+
     @SerializedName("visibility")
     val visibility: Int? = null
 ) {

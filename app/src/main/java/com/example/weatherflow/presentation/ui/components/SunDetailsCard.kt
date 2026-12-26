@@ -158,7 +158,6 @@ private fun SunTimelineBar(
                 modifier = Modifier
                     .offset(x = indicatorOffset)
                     .size(iconSize)
-                    .background(Color(0xFF161C3B), CircleShape)
                     .padding(3.dp)
             )
         }

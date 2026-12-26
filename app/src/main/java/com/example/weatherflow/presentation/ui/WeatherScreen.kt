@@ -298,16 +298,45 @@ fun WeatherScreen(
                             val sunriseFormatted = formatSunTime(weather.sys?.sunrise)
                             val sunsetFormatted = formatSunTime(weather.sys?.sunset)
 
+                            val currentDt = weather.dt ?: (System.currentTimeMillis() / 1000L)
+                            val sunrise = weather.sys?.sunrise ?: 0L
+                            val sunset = weather.sys?.sunset ?: 0L
+                            val sunProgress = if (sunset > sunrise) {
+                                ((currentDt - sunrise).toFloat() / (sunset - sunrise).toFloat()).coerceIn(0f, 1f)
+                            } else {
+                                0.5f
+                            }
+
                             SunDetailsCard(
                                 sunriseTime = sunriseFormatted,
                                 sunsetTime = sunsetFormatted,
+                                progress = sunProgress,
                                 isNight = weather.isNight
                             )
 
                             Spacer(modifier = Modifier.height(12.dp))
 
                             // ── Moon Details Card ──
-                            MoonDetailsCard()
+                            val cityTimestamp = (weather.dt ?: (System.currentTimeMillis() / 1000L)) + (weather.timezone ?: 0)
+                            val moonPhase = calculateMoonPhase(cityTimestamp)
+                            val moonsetFormatted = calculateMoonset(weather.sys?.sunrise)
+                            val moonriseFormatted = calculateMoonrise(weather.sys?.sunset)
+
+                            val lunarCycleSeconds = 2551443.0
+                            val knownNewMoonEpoch = 1640995200.0
+                            val dt = cityTimestamp.toDouble()
+                            val phaseFraction = ((dt - knownNewMoonEpoch) % lunarCycleSeconds) / lunarCycleSeconds
+                            val normalizedPhase = if (phaseFraction < 0) phaseFraction + 1.0 else phaseFraction
+                            val illuminationPercent = ((1.0 - kotlin.math.cos(normalizedPhase * 2 * Math.PI)) / 2.0 * 100).toInt().coerceIn(0, 100)
+                            val moonProg = illuminationPercent / 100f
+
+                            MoonDetailsCard(
+                                moonPhase = moonPhase,
+                                moonset = moonsetFormatted,
+                                moonrise = moonriseFormatted,
+                                illumination = illuminationPercent,
+                                moonProgress = moonProg
+                            )
 
                             Spacer(modifier = Modifier.height(24.dp))
                         }
@@ -410,6 +439,35 @@ private fun formatSunTime(epochSeconds: Long?): String {
     } catch (_: Exception) {
         "--"
     }
+}
+
+private fun calculateMoonPhase(epochSeconds: Long?): String {
+    if (epochSeconds == null) return "Full Moon"
+    val lunarCycleSeconds = 2551443.0
+    val knownNewMoonEpoch = 1640995200.0 // Jan 1, 2022 New Moon
+    val phaseFraction = ((epochSeconds - knownNewMoonEpoch) % lunarCycleSeconds) / lunarCycleSeconds
+    val normalized = if (phaseFraction < 0) phaseFraction + 1.0 else phaseFraction
+
+    return when {
+        normalized < 0.03 || normalized > 0.97 -> "New Moon"
+        normalized < 0.22 -> "Waxing Crescent"
+        normalized < 0.28 -> "First Quarter"
+        normalized < 0.47 -> "Waxing Gibbous"
+        normalized < 0.53 -> "Full Moon"
+        normalized < 0.72 -> "Waning Gibbous"
+        normalized < 0.78 -> "Third Quarter"
+        else -> "Waning Crescent"
+    }
+}
+
+private fun calculateMoonrise(sunsetSeconds: Long?): String {
+    if (sunsetSeconds == null || sunsetSeconds == 0L) return "5:39 pm"
+    return formatSunTime(sunsetSeconds + 4200L)
+}
+
+private fun calculateMoonset(sunriseSeconds: Long?): String {
+    if (sunriseSeconds == null || sunriseSeconds == 0L) return "7:39 am"
+    return formatSunTime(sunriseSeconds - 3600L)
 }
 
 
