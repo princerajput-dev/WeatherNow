@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Solid dark background -->
-    <item android:drawable="@android:color/black" />
-    <!-- Centered vector sun-and-cloud weather icon -->
-    <item
-        android:drawable="@drawable/splash_weather_icon"
-        android:gravity="center" />
-</layer-list>
