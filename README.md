@@ -7,9 +7,8 @@ A clean, modern single-screen Android Weather application built with **Jetpack C
 ## 📱 App Showcase
 
 <p align="center">
-  <img src="app/src/main/res/drawable/weather_now_banner.png" width="320" alt="Weather Now Showcase" />
-  <img src="app/src/main/res/drawable/preview3.png" width="320" alt="Forecast & Details" />
-  <img src="app/src/main/res/drawable/manage_city.png" width="320" alt="Manage Cities" />
+  <img src="app/src/main/res/drawable/weather_now_banner.png"  alt="Weather Now Showcase" />
+ 
 </p>
 
 ## ✨ Key Features
